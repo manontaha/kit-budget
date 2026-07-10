@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon budget de lancement — StreetBiz®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--orange:#F26A21;--black:#1F1F1F;--cream:#F4F0E6;--white:#FAF9F4;--olive:#6D7A2F;--muted:#7a7a6a;--border:#e0dcd0;--ink:#3a3a2a}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.7}
+.page{max-width:700px;margin:0 auto}
+header{background:var(--black);padding:1.5rem;border-bottom:3px solid var(--orange)}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brand{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:4px}
+header h1{font-family:'Archivo Black',sans-serif;font-size:clamp(20px,4.5vw,30px);text-transform:uppercase;color:var(--white);line-height:1}
+header h1 em{color:var(--orange);font-style:normal}
+.fiche-badge{background:var(--orange);color:var(--white);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;white-space:nowrap;flex-shrink:0}
+.header-sub{font-size:12px;color:#a8a498;margin-top:4px}
+main{padding:1.5rem}
+.consigne-block{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--orange);padding:12px 14px;margin-bottom:1.25rem}
+.consigne-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.consigne-block p{font-size:12px;line-height:1.6;color:var(--ink)}
+.note{background:var(--black);border-left:4px solid var(--olive);padding:10px 14px;margin-bottom:1.25rem;font-size:12px;color:rgba(250,249,244,.85);line-height:1.6}
+.note strong{color:#9ab846}
+.section-bar{background:var(--black);padding:10px 14px;margin:1.5rem 0 1rem;border-left:4px solid var(--orange)}
+.section-bar-title{font-family:'Archivo Black',sans-serif;font-size:11px;text-transform:uppercase;color:var(--white)}
+/* Lignes de report (lecture seule) */
+.rline{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--olive);display:flex;align-items:center;margin-bottom:8px;overflow:hidden;min-height:56px}
+.rline-num{width:40px;align-self:stretch;background:var(--olive);color:var(--white);font-family:'Archivo Black',sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rline-body{flex:1;padding:10px 14px}
+.rline-name{font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;color:var(--black);margin-bottom:2px}
+.rline-sub{font-size:10px;color:var(--muted)}
+.rline-val{font-family:'Archivo Black',sans-serif;font-size:18px;color:var(--olive);padding:0 14px;white-space:nowrap;text-align:right}
+.rline-val.empty{color:#c8c4bc;font-family:'Montserrat',sans-serif;font-size:11px;font-style:italic;font-weight:400;max-width:120px}
+/* Bloc résultat final */
+.result{background:var(--orange);padding:0;margin:1.5rem 0;overflow:hidden}
+.result-main{padding:20px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,.25)}
+.result-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:6px}
+.result-val{font-family:'Archivo Black',sans-serif;font-size:clamp(34px,10vw,52px);color:var(--white);line-height:1}
+.result-split{display:flex}
+.result-half{flex:1;padding:14px;text-align:center}
+.result-half:first-child{border-right:1px solid rgba(255,255,255,.25)}
+.result-half .rh-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:4px}
+.result-half .rh-val{font-family:'Archivo Black',sans-serif;font-size:22px;color:var(--white)}
+.result-half.paid{background:rgba(0,0,0,.12)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:1.5rem;margin-top:1rem}
+.btn{font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:12px 16px;border:none;cursor:pointer;min-height:44px;-webkit-appearance:none;border-radius:0}
+.btn-orange{background:var(--orange);color:var(--white)}
+.btn-ghost{background:none;border:2px solid var(--border);color:var(--muted)}
+.foot{padding:1.25rem 1.5rem;text-align:center;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.refresh-hint{font-size:11px;color:var(--muted);text-align:center;margin-bottom:1rem;font-style:italic}
+@media print{.consigne-block,.note,.actions,.refresh-hint,[id="btnPrint"],[id="btnRefresh"]{display:none!important}header,.section-bar,.rline-num,.result,.result-main,.result-split,.result-half{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="header-top">
+    <div>
+      <div class="brand">StreetBiz® · Kit de chiffrage</div>
+      <h1>Mon budget <em>de lancement</em></h1>
+    </div>
+    <div class="fiche-badge">Fiche 6 / 6</div>
+  </div>
+  <p class="header-sub">Checkpoint 6 · LE chiffre</p>
+</header>
+<main>
+  <div class="consigne-block">
+    <div class="consigne-label">📋 Ta fiche finale</div>
+    <p>Cette fiche <strong>additionne automatiquement</strong> les totaux de tes 4 fiches de chiffrage. Zéro ressaisie : remplis-les d’abord, puis reviens ici. Ton budget de lancement s’affiche tout seul.</p>
+  </div>
+  <div class="note"><strong>Toutes tes fiches sont enregistrées sur cet appareil.</strong> Pour que le report fonctionne, ouvre tes fiches depuis le même navigateur (Safari, Chrome…). Si tu viens de modifier une fiche, appuie sur « Recalculer ».</div>
+
+  <div class="section-bar"><div class="section-bar-title">Le report de tes 4 fiches</div></div>
+  <div id="reportList"></div>
+
+  <p class="refresh-hint">Un chiffre manque ou semble faux ? Vérifie la fiche concernée, puis recalcule.</p>
+
+  <div class="result">
+    <div class="result-main">
+      <div class="result-label">Ton budget de lancement</div>
+      <div class="result-val" id="rTotal">0 €</div>
+    </div>
+    <div class="result-split">
+      <div class="result-half paid"><div class="rh-label">✓ Déjà payé</div><div class="rh-val" id="rPaid">0 €</div></div>
+      <div class="result-half"><div class="rh-label">Reste à sortir</div><div class="rh-val" id="rRest">0 €</div></div>
+    </div>
+    <div id="rRec" style="padding:8px 14px;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);background:rgba(0,0,0,.18)"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-orange" id="btnPrint">↓ Télécharger le PDF</button>
+    <button class="btn btn-ghost" id="btnRefresh">↻ Recalculer</button>
+  </div>
+  <div class="foot">StreetBiz® · Kit de chiffrage du budget de lancement · © 2026 Manon Martin</div>
+</main>
+</div>
+<script>
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null;}
+function fmtE(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';}
+function ttc(l){var a=num(l.amt);if(a===null)return null;return l.mode==='ht'?a*1.2:a;}
+
+// Somme d'une fiche "cartes" (admin, équipement, frais oubliés) → {all, paid}
+function sumLines(key){
+  try{
+    var raw=localStorage.getItem(key);if(!raw)return null;
+    var s=JSON.parse(raw);if(!s.cards)return null;
+    var all=0,paid=0,recM=0,recY=0;
+    s.cards.forEach(function(c){
+      var t=0,any=false;
+      (c.rows||[]).forEach(function(r){
+        if(r.sel){var a=num(r.amt);if(a!==null){t+=(r.mode==='ht'?a*1.2:a);any=true;}}
+      });
+      if(any){all+=t;if(c.paid)paid+=t;var f=c.freq||'once';if(f==='month')recM+=t;if(f==='year')recY+=t;}
+    });
+    return {all:all,paid:paid,recM:recM,recY:recY};
+  }catch(e){return null;}
+}
+// Somme fiche caddie (pas de "déjà payé" → tout est à sortir)
+function sumCaddie(key){
+  try{
+    var raw=localStorage.getItem(key);if(!raw)return null;
+    var s=JSON.parse(raw);if(!s.prods)return null;
+    var all=0;
+    s.prods.forEach(function(p){
+      var per=num(p.per),po=num(p.portions),c=num(p.cond),pr=num(p.price);
+      if(per!==null&&po!==null&&c!==null&&c!==0&&pr!==null){
+        var u=Math.ceil(per*po*1.10/c);
+        var f=(p.cat==='nonalim')?1.20:1.055;
+        var unitPrice=(p.mode==='ht')?pr*f:pr;
+        all+=u*unitPrice;
+      }
+    });
+    return {all:all,paid:0,recM:0,recY:0};
+  }catch(e){return null;}
+}
+
+var SOURCES=[
+  {n:1,key:'sb_budget_admin_v3',name:'Frais administratifs',fn:sumLines},
+  {n:2,key:'sb_budget_equip_v3',name:'Équipement',fn:sumLines},
+  {n:4,key:'sb_budget_caddie_v1',name:'Premier caddie',fn:sumCaddie},
+  {n:5,key:'sb_budget_oublies_v3',name:'Frais oubliés',fn:sumLines}
+];
+
+function compute(){
+  var list=document.getElementById('reportList');list.innerHTML='';
+  var gAll=0,gPaid=0,gRecM=0,gRecY=0;
+  SOURCES.forEach(function(src){
+    var r=src.fn(src.key);
+    var row=document.createElement('div');row.className='rline';
+    var num_=document.createElement('div');num_.className='rline-num';num_.textContent=src.n;
+    var body=document.createElement('div');body.className='rline-body';
+    var nm=document.createElement('div');nm.className='rline-name';nm.textContent=src.name;
+    var sub=document.createElement('div');sub.className='rline-sub';
+    var val=document.createElement('div');
+    if(r===null||r.all===0){
+      val.className='rline-val empty';val.textContent='fiche non remplie';
+      sub.textContent='Ouvre la fiche '+src.n+' pour la remplir';
+    }else{
+      val.className='rline-val';val.textContent=fmtE(r.all);
+      if(r.paid>0)sub.textContent='dont '+fmtE(r.paid)+' déjà payé';
+      else sub.textContent='à sortir';
+      gAll+=r.all;gPaid+=r.paid;gRecM+=(r.recM||0);gRecY+=(r.recY||0);
+    }
+    body.appendChild(nm);body.appendChild(sub);
+    row.appendChild(num_);row.appendChild(body);row.appendChild(val);
+    list.appendChild(row);
+  });
+  document.getElementById('rTotal').textContent=fmtE(gAll);
+  var rc=document.getElementById('rRec');
+  if(rc){
+    if(gRecM===0&&gRecY===0){rc.style.display='none';}
+    else{
+      rc.style.display='block';
+      var parts=[];
+      if(gRecM>0)parts.push('Engagements mensuels : '+fmtE(gRecM)+' /mois');
+      if(gRecY>0)parts.push('Engagements annuels : '+fmtE(gRecY)+' /an');
+      rc.innerHTML=parts.join('<br>');
+    }
+  }
+  document.getElementById('rPaid').textContent=fmtE(gPaid);
+  document.getElementById('rRest').textContent=fmtE(gAll-gPaid);
+}
+document.getElementById('btnRefresh').addEventListener('click',compute);
+document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
+compute();
+</script>
+</body>
+</html>

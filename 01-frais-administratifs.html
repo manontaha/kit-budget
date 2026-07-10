@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Frais administratifs — StreetBiz®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--orange:#F26A21;--black:#1F1F1F;--cream:#F4F0E6;--white:#FAF9F4;--olive:#6D7A2F;--muted:#7a7a6a;--border:#e0dcd0;--ink:#3a3a2a}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.7}
+.page{max-width:700px;margin:0 auto}
+header{background:var(--black);padding:1.5rem;border-bottom:3px solid var(--orange)}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brand{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:4px}
+header h1{font-family:'Archivo Black',sans-serif;font-size:clamp(20px,4.5vw,30px);text-transform:uppercase;color:var(--white);line-height:1}
+header h1 em{color:var(--orange);font-style:normal}
+.fiche-badge{background:var(--orange);color:var(--white);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;white-space:nowrap;flex-shrink:0}
+.header-sub{font-size:12px;color:#a8a498;margin-top:4px}
+.save-bar{background:var(--white);border-bottom:1px solid var(--border);padding:6px 1.5rem;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.save-dot{width:7px;height:7px;border-radius:50%;background:var(--olive);display:inline-block;flex-shrink:0}
+main{padding:1.5rem}
+.consigne-block{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--orange);padding:12px 14px;margin-bottom:1.25rem}
+.consigne-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.consigne-body{display:flex;flex-direction:column;gap:12px}
+.consigne-row{display:flex;flex-direction:column;gap:5px;font-size:12px;line-height:1.6}
+.consigne-cp{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--white);padding:3px 8px;white-space:nowrap;align-self:flex-start}
+.consigne-text{color:var(--ink)}
+.note{background:var(--black);border-left:4px solid var(--olive);padding:10px 14px;margin-bottom:1.25rem;font-size:12px;color:rgba(250,249,244,.85);line-height:1.6}
+.note strong{color:#9ab846}
+.note.orange{border-left-color:var(--orange)}
+.note.orange strong{color:var(--orange)}
+.section-bar{background:var(--black);padding:10px 14px;margin:1.5rem 0 1rem;border-left:4px solid var(--orange)}
+.section-bar:first-of-type{margin-top:0}
+.section-bar-title{font-family:'Archivo Black',sans-serif;font-size:11px;text-transform:uppercase;color:var(--white)}
+/* LIGNE DE DEPENSE */
+.line{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--orange);margin-bottom:8px;overflow:hidden}
+.line.paid{border-left-color:var(--olive);opacity:.92}
+.line-main{display:flex;align-items:stretch}
+.line-label-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 12px;gap:2px}
+.line-label{border:none;background:transparent;font-family:'Montserrat',sans-serif;font-weight:600;font-size:13px;color:var(--ink);outline:none;-webkit-appearance:none;width:100%;padding:2px 0}
+.line-label::placeholder{color:#c8c4bc;font-style:italic;font-weight:400}
+.line-hint{font-size:10px;color:var(--muted);line-height:1.3}
+.line-amt-wrap{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:8px 10px;gap:4px;border-left:1px solid var(--border);min-width:118px}
+.amt-row{display:flex;align-items:center;gap:4px}
+.line-amt{border:none;border-bottom:2px solid var(--border);background:transparent;font-family:'Archivo Black',sans-serif;font-size:16px;color:var(--black);width:74px;text-align:right;outline:none;-webkit-appearance:none;padding:2px 0}
+.line-amt:focus{border-bottom-color:var(--orange)}
+.line-amt::placeholder{color:#c8c4bc;font-size:12px;font-weight:400;font-family:'Montserrat',sans-serif}
+.amt-eur{font-size:12px;font-weight:700;color:var(--muted)}
+.httc{display:flex;border:1px solid var(--border);overflow:hidden;border-radius:2px}
+.httc button{border:none;background:var(--white);font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.5px;padding:3px 7px;cursor:pointer;color:var(--muted);-webkit-appearance:none;min-height:24px}
+.httc button.on{background:var(--olive);color:var(--white)}
+.ttc-info{font-size:9px;color:var(--olive);font-weight:700;white-space:nowrap;height:12px}
+.line-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:6px 12px;gap:10px;background:rgba(0,0,0,.015)}
+.paid-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);-webkit-appearance:none;background:none;border:none;padding:4px 0;min-height:32px}
+.paid-box{width:18px;height:18px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--white);flex-shrink:0}
+.line.paid .paid-box,.dcard.paid .paid-box{background:var(--olive);border-color:var(--olive)}
+.line.paid .paid-toggle,.dcard.paid .paid-toggle{color:var(--olive)}
+.line-del{background:none;border:none;cursor:pointer;color:#c8c4bc;font-size:15px;min-width:36px;min-height:32px;display:flex;align-items:center;justify-content:center;-webkit-appearance:none}
+.btn-add{display:flex;align-items:center;gap:8px;background:none;border:2px dashed var(--border);padding:12px 14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);cursor:pointer;width:100%;min-height:48px;margin-bottom:1.5rem;-webkit-appearance:none;border-radius:0}
+/* TOTAUX */
+.totaux{background:var(--black);border-left:4px solid var(--orange);padding:4px 0;margin-bottom:1.5rem}
+.tot-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tot-row:last-child{border-bottom:none}
+.tot-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(250,249,244,.7)}
+.tot-val{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--white);white-space:nowrap}
+.tot-row.total .tot-label{color:var(--orange)}
+.tot-row.total .tot-val{color:var(--orange);font-size:24px}
+.tot-row.paid .tot-val{color:#9ab846}
+.tot-row.rest .tot-val{color:var(--white)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:1.5rem;margin-top:1rem}
+.btn{font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:12px 16px;border:none;cursor:pointer;min-height:44px;-webkit-appearance:none;border-radius:0}
+.btn-orange{background:var(--orange);color:var(--white)}
+.foot{padding:1.25rem 1.5rem;text-align:center;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+@media (max-width:600px){
+  input[type="text"],input[type="number"]{font-size:16px!important}
+  .line-amt{font-size:16px!important}
+  .line-amt-wrap{min-width:110px}
+}
+@media print{
+  .consigne-block,.note,.save-bar,.btn-add,.line-del,.httc,.paid-toggle .paid-box,.actions,[id="btnPrint"]{display:none!important}
+  header,.section-bar,.totaux,.tot-row{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{background:white}
+  .line.paid::after{content:'✓ déjà payé';font-size:10px;color:var(--olive);font-weight:700}
+}
+
+.poste-group{margin-bottom:1.5rem}
+.poste-head{background:var(--olive);padding:9px 14px;display:flex;align-items:center;gap:8px}
+.poste-head .pnum{width:22px;height:22px;background:rgba(255,255,255,.2);color:var(--white);font-family:'Archivo Black',sans-serif;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.poste-head .ptitle{font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;color:var(--white)}
+.poste-q{background:var(--white);border:1px solid var(--border);border-top:none;padding:9px 14px;font-size:11px;font-style:italic;color:var(--muted);line-height:1.5}
+.poste-sub{font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--olive);margin:6px 0 4px;text-transform:uppercase}
+
+.std-list{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--olive);padding:12px 14px;margin:0 0 14px}
+.std-title{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--olive);margin-bottom:8px}
+.std-item{display:flex;gap:8px;font-size:12px;line-height:1.55;padding:3px 0;color:var(--ink)}
+.std-item::before{content:'·';color:var(--orange);font-weight:700;flex-shrink:0}
+.std-item b{font-weight:700}
+.std-item .std-hint{color:var(--muted);font-size:11px}
+.empty-hint{background:var(--white);border:1px dashed var(--border);padding:14px;font-size:12px;color:var(--muted);font-style:italic;text-align:center;margin-bottom:8px}
+/* CARTE DEPENSE avec lignes fournisseur */
+/* ===== CARTE DÉPENSE — design premium ===== */
+.dcard{background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px rgba(31,31,31,.04)}
+.dcard.paid{border-color:var(--olive)}
+/* En-tête : dépense en vedette + montant retenu */
+.dcard-top{display:flex;align-items:stretch;border-left:4px solid var(--orange)}
+.dcard.paid .dcard-top{border-left-color:var(--olive)}
+.dcard-label-wrap{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.dcard-label{width:100%;border:none;background:transparent;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:16px;line-height:1.2;color:var(--black);outline:none;-webkit-appearance:none;padding:0}
+.dcard-label::placeholder{color:#c8c4bc;font-style:italic;font-family:'Montserrat',sans-serif;font-weight:600;font-size:14px}
+.dcard-hint{font-size:11px;color:var(--muted);line-height:1.35;margin-top:3px}
+.dcard-headright{display:flex;align-items:center;flex-shrink:0}
+.dcard-amount{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:10px 12px;text-align:right;min-width:96px}
+.dcard-amount .amt-lbl{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.dcard-amount .amt-val{font-family:'Archivo Black',sans-serif;font-size:20px;line-height:1;color:var(--orange);white-space:nowrap}
+.dcard-amount .amt-val.zero{color:#c8c4bc}
+.dcard-amount .amt-freq{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:2px;white-space:nowrap}
+.dcard-del{background:none;border:none;cursor:pointer;color:#c8c4bc;font-size:14px;width:34px;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;-webkit-appearance:none}
+/* Sous-section options */
+.opts-wrap{background:rgba(0,0,0,.018);border-top:1px solid var(--border)}
+.opts-head{font-size:10px;font-weight:600;font-style:italic;letter-spacing:.2px;color:var(--muted);padding:9px 14px 3px}
+.opt{display:grid;grid-template-columns:26px 1fr auto 26px;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-top:1px solid rgba(0,0,0,.05)}
+.opt:first-of-type{border-top:none}
+.opt.sel{background:rgba(242,106,33,.05)}
+.opt-radio{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px 0;-webkit-appearance:none}
+.opt-radio .rdot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt-radio .rdot::after{content:'';width:8px;height:8px;border-radius:50%;background:transparent}
+.opt.sel .opt-radio .rdot{border-color:var(--orange)}
+.opt.sel .opt-radio .rdot::after{background:var(--orange)}
+.opt-fourn{min-width:0;border:none;background:transparent;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:var(--ink);padding:6px 0;outline:none;-webkit-appearance:none;text-overflow:ellipsis}
+.opt.sel .opt-fourn{color:var(--black)}
+.opt-fourn::placeholder{color:#c8c4bc;font-style:italic;font-weight:400;font-size:11px}
+.opt-price{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.opt-price .prow{display:flex;align-items:baseline;gap:2px;justify-content:flex-end}
+.opt-price input{width:74px;border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'Archivo Black',sans-serif;font-size:14px;color:var(--black);text-align:right;outline:none;-webkit-appearance:none;appearance:none;margin:0;padding:1px 0}
+.opt.sel .opt-price input{color:var(--black)}
+.opt:not(.sel) .opt-price input{color:var(--muted)}
+.opt-price input:focus{border-bottom-color:var(--orange)}
+.opt-price input::-webkit-outer-spin-button,.opt-price input::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
+.opt-price .eur{font-size:11px;font-weight:700;color:var(--muted);flex:0 0 auto;white-space:nowrap}
+.opt-price .httc{display:flex;border:1px solid var(--border);overflow:hidden;border-radius:3px}
+.opt-price .httc button{border:none;background:var(--white);font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;padding:2px 6px;cursor:pointer;color:var(--muted);-webkit-appearance:none;min-height:18px}
+.opt-price .httc button.on{background:var(--olive);color:var(--white)}
+.opt-price .ttcline{font-size:8px;color:var(--olive);font-weight:700;height:9px;text-align:right}
+.opt-del{background:none;border:none;cursor:pointer;color:#d8d4cc;font-size:12px;padding:6px 0;-webkit-appearance:none}
+.opt-del:disabled{visibility:hidden}
+.btn-add-fourn{display:flex;align-items:center;gap:6px;background:none;border:none;border-top:1px solid rgba(0,0,0,.05);padding:9px 14px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);cursor:pointer;width:100%;min-height:38px;-webkit-appearance:none}
+.btn-add-fourn:active{background:rgba(0,0,0,.02)}
+/* Pied : déjà payé + fréquence */
+.dcard-foot{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:10px;border-top:1px solid var(--border)}
+.paid-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);-webkit-appearance:none;background:none;border:none;padding:0;min-height:30px}
+.paid-box{width:18px;height:18px;border-radius:4px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--white);flex-shrink:0}
+.dcard.paid .paid-box{background:var(--olive);border-color:var(--olive)}
+.dcard.paid .paid-toggle{color:var(--olive)}
+.freq{display:flex;border:1px solid var(--border);overflow:hidden;border-radius:5px;flex-shrink:0}
+.freq button{border:none;background:var(--white);font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;letter-spacing:.3px;padding:5px 8px;cursor:pointer;color:var(--muted);-webkit-appearance:none;min-height:26px;text-transform:uppercase}
+.freq button.on{background:var(--black);color:var(--white)}
+.tot-row.rec{border-top:1px dashed rgba(255,255,255,.15)}
+.tot-row.rec .tot-label{color:rgba(250,249,244,.5)}
+.tot-row.rec .tot-val{font-size:13px;color:rgba(250,249,244,.75);font-family:'Montserrat',sans-serif;font-weight:700}
+@media (max-width:600px){
+  .fhead{display:none}
+  .frow{grid-template-columns:1fr 44px;grid-template-rows:auto auto}
+  .frow .cell:nth-child(1){grid-column:1/2;grid-row:1;border-bottom:1px solid var(--border)}
+  .frow .cell:nth-child(2){grid-column:1/2;grid-row:2;border-right:none}
+  .frow .cell:nth-child(3){grid-column:2/3;grid-row:1;border-left:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .frow .cell:nth-child(4){grid-column:2/3;grid-row:2;border-left:1px solid var(--border)}
+  .fcell-amt::before{content:'Prix';font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);align-self:flex-start;padding-left:2px}
+}
+
+.note.ia{border-left-color:#5a7d9a;background:#1a2530}
+.note.ia strong{color:#8ab4d8}
+.note.ia .ia-ex{display:block;margin-top:6px;font-style:italic;color:rgba(250,249,244,.6);font-size:11px}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="header-top">
+    <div>
+      <div class="brand">StreetBiz® · Kit de chiffrage</div>
+      <h1>Frais <em>administratifs</em></h1>
+    </div>
+    <div class="fiche-badge">Fiche 1 / 6</div>
+  </div>
+  <p class="header-sub">Checkpoint 1 · Le socle de ton budget</p>
+</header>
+<div class="save-bar"><span class="save-dot"></span><span id="saveLabel">Sauvegarde automatique</span></div>
+<main>
+  <div class="consigne-block">
+    <div class="consigne-label">📋 Comment remplir cette fiche</div>
+    <div class="consigne-body">
+      <div class="consigne-row"><span class="consigne-cp" style="background:var(--olive)">Étape 1</span><div class="consigne-text">Passe le <strong>listing des standards</strong> en revue, puis ajoute tes dépenses une à une avec <strong>« Ajouter une dépense »</strong>.</div></div>
+      <div class="consigne-row"><span class="consigne-cp" style="background:var(--orange)">Étape 2</span><div class="consigne-text">Pour chaque dépense : note <strong>où tu achètes</strong> et le <strong>prix</strong> — HT ou TTC, la fiche convertit (×1,2). Plusieurs devis ? Ajoute-les : <strong>le prix retenu s’affiche en haut</strong>, et tu choisis lequel compte d’un tap.</div></div>
+      <div class="consigne-row"><span class="consigne-cp" style="background:var(--black)">Étape 3</span><div class="consigne-text">Précise la <strong>fréquence</strong> (une fois, /mois, /an) et coche <strong>« déjà payé »</strong> le cas échéant. Le budget compte chaque dépense une fois — les récurrents s’affichent en plus, pour info.</div></div>
+    </div>
+  </div>
+  <div class="note orange"><strong>Bon à savoir :</strong> l’immatriculation de ta micro-entreprise est <strong>gratuite</strong> sur le guichet unique INPI. Méfie-toi des sites qui te la facturent.</div>
+  <div class="note ia"><strong>💡 Un doute sur les démarches ?</strong> Demande à une IA (ChatGPT, Claude) : « Quelles démarches et assurances pour vendre [ton produit] sur les marchés en France ? » Elle te rappellera ce qui s’applique à ton cas. Vérifie toujours les montants officiels, mais c’est un bon point de départ.</div>
+  <div class="section-bar"><div class="section-bar-title">Tes frais pour démarrer en règle</div></div>
+  <div id="zoneHost"></div>
+  <div class="totaux">
+    <div class="tot-row total"><div class="tot-label">Total frais administratifs</div><div class="tot-val" id="totAll">0 €</div></div>
+    <div class="tot-row paid"><div class="tot-label">✓ Déjà payé</div><div class="tot-val" id="totPaid">0 €</div></div>
+    <div class="tot-row rest"><div class="tot-label">Reste à sortir</div><div class="tot-val" id="totRest">0 €</div></div>
+    <div class="tot-row rec"><div class="tot-label">Dont récurrent mensuel</div><div class="tot-val" id="totRecM">—</div></div>
+    <div class="tot-row rec"><div class="tot-label">Dont récurrent annuel</div><div class="tot-val" id="totRecY">—</div></div>
+  </div>
+  <div class="actions"><button class="btn btn-orange" id="btnPrint">↓ Télécharger le PDF</button></div>
+  <div class="foot">StreetBiz® · Kit de chiffrage du budget de lancement · © 2026 Manon Martin</div>
+</main>
+</div>
+<script>
+var KEY="sb_budget_admin_v3";
+var SUGGS=[{"label": "Immatriculation micro-entreprise", "hint": "Gratuite — guichet unique INPI (méfie-toi des sites qui la facturent)", "amt": "0"}, {"label": "Délégation de la création (optionnel)", "hint": "Si tu ne veux pas faire les démarches toi-même : CMA ≈ 100 € ou LegalPlace dès 60 €"}, {"label": "Carte de commerçant ambulant", "hint": "30 € · valable 4 ans · 15-30 jours de délai", "amt": "30"}, {"label": "Formation hygiène alimentaire 14h", "hint": "≈ 250 à 500 € · sauf dispense (3 ans d’expérience ou diplôme)"}, {"label": "Assurance RC Pro", "hint": "Première échéance", "freq": "month"}, {"label": "Assurance du véhicule professionnel", "hint": "Si camion / remorque", "freq": "month"}, {"label": "Boîtier de paiement (TPE, ex. SumUp)", "hint": "Achat du boîtier — ex. SumUp Air ≈ 30-40 €, Solo ≈ 80-100 €"}, {"label": "Compte bancaire dédié (ex. Qonto)", "hint": "Un compte courant suffit — Qonto ≈ 10 €/mois, IBAN en 10 min", "freq": "month"}, {"label": "Licence à emporter (alcool)", "hint": "Uniquement si tu vends de l’alcool"}, {"label": "Logiciel de caisse / compta (optionnel)", "hint": "Si tu en prends un", "freq": "month"}, {"label": "Frais bancaires mensuels", "hint": "Si banque traditionnelle, en plus du compte dédié", "freq": "month"}];
+var cards=[];
+
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null;}
+function fmtE(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';}
+function rowTtc(r){var a=num(r.amt);if(a===null)return null;return r.mode==='ht'?a*1.2:a;}
+function cardTotal(c){var t=0,any=false;c.rows.forEach(function(r){if(r.sel){var v=rowTtc(r);if(v!==null){t+=v;any=true;}}});return any?t:null;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cards:cards}));var lb=document.getElementById('saveLabel');if(lb){lb.textContent='Sauvegardé ✓';setTimeout(function(){var x=document.getElementById('saveLabel');if(x)x.textContent='Sauvegarde automatique';},1200);}}catch(e){}}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s.cards)cards=s.cards;}}catch(e){}}
+function totals(){var all=0,paid=0,recM=0,recY=0;cards.forEach(function(c){var t=cardTotal(c);if(t!==null){all+=t;if(c.paid)paid+=t;var f=c.freq||'once';if(f==='month')recM+=t;if(f==='year')recY+=t;}});var A=document.getElementById('totAll'),P=document.getElementById('totPaid'),R=document.getElementById('totRest');if(A)A.textContent=fmtE(all);if(P)P.textContent=fmtE(paid);if(R)R.textContent=fmtE(all-paid);var RM=document.getElementById('totRecM'),RY=document.getElementById('totRecY');if(RM)RM.textContent=recM>0?fmtE(recM)+' /mois':'—';if(RY)RY.textContent=recY>0?fmtE(recY)+' /an':'—';}
+function makeListing(host,suggs){
+  if(!suggs.length)return;
+  var box=document.createElement('div');box.className='std-list';
+  var t=document.createElement('div');t.className='std-title';t.textContent='Les standards à passer en revue';box.appendChild(t);
+  suggs.forEach(function(sg){
+    var it=document.createElement('div');it.className='std-item';
+    var span=document.createElement('span');
+    span.innerHTML='<b>'+sg.label+'</b>'+(sg.hint?' <span class="std-hint">— '+sg.hint+'</span>':'');
+    it.appendChild(span);box.appendChild(it);
+  });
+  host.appendChild(box);
+}
+function newRow(){return {fourn:'',amt:'',mode:'ttc',sel:true};}
+function makeCard(c){
+  var card=document.createElement('div');card.className='dcard'+(c.paid?' paid':'');
+
+  // ---- EN-TÊTE : dépense en vedette + montant retenu ----
+  var top=document.createElement('div');top.className='dcard-top';
+  var lw=document.createElement('div');lw.className='dcard-label-wrap';
+  var lab=document.createElement('input');lab.type='text';lab.className='dcard-label';lab.value=c.label;lab.placeholder='Nom de la dépense…';lab.autocomplete='off';
+  lab.addEventListener('input',function(){c.label=this.value;save();});
+  lw.appendChild(lab);
+  if(c.hint){var h=document.createElement('div');h.className='dcard-hint';h.textContent=c.hint;lw.appendChild(h);}
+  top.appendChild(lw);
+  var hr=document.createElement('div');hr.className='dcard-headright';
+  var amt=document.createElement('div');amt.className='dcard-amount';
+  var al=document.createElement('div');al.className='amt-lbl';al.textContent='Retenu';
+  var av=document.createElement('div');av.className='amt-val';
+  var af=document.createElement('div');af.className='amt-freq';
+  amt.appendChild(al);amt.appendChild(av);amt.appendChild(af);
+  hr.appendChild(amt);
+  var del=document.createElement('button');del.type='button';del.className='dcard-del';del.textContent='✕';
+  del.addEventListener('click',function(){cards.splice(cards.indexOf(c),1);save();render();totals();});
+  hr.appendChild(del);
+  top.appendChild(hr);
+  card.appendChild(top);
+
+  // ---- SOUS-SECTION OPTIONS / DEVIS ----
+  var ow=document.createElement('div');ow.className='opts-wrap';
+  if(c.rows.length>1){
+    var oh=document.createElement('div');oh.className='opts-head';oh.textContent='Compare tes devis — un seul est compté';
+    ow.appendChild(oh);
+  }
+  c.rows.forEach(function(r){
+    var opt=document.createElement('div');opt.className='opt'+(r.sel?' sel':'');
+    // radio
+    var rb=document.createElement('button');rb.type='button';rb.className='opt-radio';
+    var rd=document.createElement('span');rd.className='rdot';rb.appendChild(rd);
+    rb.addEventListener('click',function(){c.rows.forEach(function(x){x.sel=false;});r.sel=true;save();render();totals();});
+    opt.appendChild(rb);
+    // fournisseur
+    var f=document.createElement('input');f.type='text';f.className='opt-fourn';f.value=r.fourn;f.placeholder='Où ? METRO, Leboncoin, un site…';f.autocomplete='off';
+    f.addEventListener('input',function(){r.fourn=this.value;save();});
+    opt.appendChild(f);
+    // prix + HT/TTC
+    var pc=document.createElement('div');pc.className='opt-price';
+    var prow=document.createElement('div');prow.className='prow';
+    var a=document.createElement('input');a.type='number';a.inputMode='decimal';a.min='0';a.step='.01';a.value=r.amt;a.placeholder='0';
+    var eu=document.createElement('span');eu.className='eur';eu.textContent='€';
+    a.addEventListener('input',function(){r.amt=this.value;save();totals();refresh();var tl=opt.querySelector('.ttcline');if(tl)tl.textContent=(r.mode==='ht'&&rowTtc(r)!==null)?('TTC '+fmtE(rowTtc(r))):'';});
+    prow.appendChild(a);prow.appendChild(eu);pc.appendChild(prow);
+    var ht=document.createElement('div');ht.className='httc';
+    var b1=document.createElement('button');b1.type='button';b1.textContent='HT';b1.className=(r.mode==='ht'?'on':'');
+    var b2=document.createElement('button');b2.type='button';b2.textContent='TTC';b2.className=(r.mode==='ttc'?'on':'');
+    b1.addEventListener('click',function(){r.mode='ht';save();render();totals();});
+    b2.addEventListener('click',function(){r.mode='ttc';save();render();totals();});
+    ht.appendChild(b1);ht.appendChild(b2);pc.appendChild(ht);
+    var tl=document.createElement('div');tl.className='ttcline';if(r.mode==='ht'&&rowTtc(r)!==null)tl.textContent='TTC '+fmtE(rowTtc(r));pc.appendChild(tl);
+    opt.appendChild(pc);
+    // suppression (désactivée s'il n'y a qu'une ligne)
+    var rdel=document.createElement('button');rdel.type='button';rdel.className='opt-del';rdel.textContent='✕';rdel.disabled=(c.rows.length<=1);
+    rdel.addEventListener('click',function(){if(c.rows.length<=1)return;var wasSel=r.sel;c.rows.splice(c.rows.indexOf(r),1);if(wasSel&&c.rows.length){c.rows[0].sel=true;}save();render();totals();});
+    opt.appendChild(rdel);
+    ow.appendChild(opt);
+  });
+  var ab=document.createElement('button');ab.type='button';ab.className='btn-add-fourn';ab.textContent='＋  Ajouter un devis / une option';
+  ab.addEventListener('click',function(){var r=newRow();r.sel=false;c.rows.push(r);save();render();totals();});
+  ow.appendChild(ab);
+  card.appendChild(ow);
+
+  // ---- PIED : déjà payé + fréquence ----
+  var foot=document.createElement('div');foot.className='dcard-foot';
+  var pt=document.createElement('button');pt.type='button';pt.className='paid-toggle';
+  var pb=document.createElement('span');pb.className='paid-box';pb.textContent=c.paid?'✓':'';
+  var ptl=document.createElement('span');ptl.textContent='Déjà payé';
+  pt.appendChild(pb);pt.appendChild(ptl);
+  pt.addEventListener('click',function(){c.paid=!c.paid;save();render();totals();});
+  foot.appendChild(pt);
+  var fq=document.createElement('div');fq.className='freq';
+  [['once','Une fois'],['month','/ mois'],['year','/ an']].forEach(function(opt2){
+    var b=document.createElement('button');b.type='button';b.textContent=opt2[1];
+    b.className=((c.freq||'once')===opt2[0]?'on':'');
+    b.addEventListener('click',function(){c.freq=opt2[0];save();render();totals();});
+    fq.appendChild(b);
+  });
+  foot.appendChild(fq);
+  card.appendChild(foot);
+
+  // ---- rafraîchit le montant en vedette ----
+  function refresh(){
+    var t=cardTotal(c);
+    if(t!==null){av.textContent=fmtE(t);av.classList.remove('zero');}
+    else{av.textContent='0\u00A0€';av.classList.add('zero');}
+    var f=c.freq||'once';
+    af.textContent=(f==='month')?'/ mois':(f==='year')?'/ an':'';
+  }
+  refresh();
+  return card;
+}
+
+function render(){
+  var host=document.getElementById('zoneHost');host.innerHTML='';
+  makeListing(host,SUGGS);
+  var any=false;
+  cards.forEach(function(c){host.appendChild(makeCard(c));any=true;});
+  if(!any){var e=document.createElement('div');e.className='empty-hint';e.textContent='Ta fiche est vide — passe les standards en revue, puis ajoute tes dépenses une à une.';host.appendChild(e);}
+  var add=document.createElement('button');add.className='btn-add';add.type='button';add.textContent='＋  Ajouter une dépense';
+  add.addEventListener('click',function(){cards.push({label:'',hint:'',paid:false,section:'',freq:'once',rows:[newRow()]});save();render();totals();});
+  host.appendChild(add);
+}
+document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
+load();render();totals();
+
+</script>
+</body>
+</html>
